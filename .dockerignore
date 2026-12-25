@@ -24,3 +24,8 @@ tsconfig.tsbuildinfo
 dom.png
 README.md
 AGENTS.md
+
+.generated
+test-results
+playwright-report
+Urbivis_Previa.html
