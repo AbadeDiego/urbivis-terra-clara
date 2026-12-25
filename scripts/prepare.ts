@@ -1,3 +1,4 @@
+import { favicon, reverseLogo } from "../src/brand";
 import { mkdir, writeFile, copyFile, rm } from "node:fs/promises";
 import sharp from "sharp";
 import { origin } from "../src/config";
@@ -48,11 +49,14 @@ await source("cidade")
   .resize(1200, 630)
   .jpeg({ quality: 85, mozjpeg: true })
   .toFile(out + "/urbivis.jpg");
-await sharp("public/simbolo.svg", { density: 216 })
+await sharp(Buffer.from(favicon))
   .resize(180)
   .png()
-  .toFile(out + "/urbivis-touch.png");
-await copyFile("public/simbolo.svg", out + "/urbivis.svg");
+  .toFile(out + "/urbivis-mapa-touch.png");
+await writeFile(out + "/urbivis-mapa.svg", favicon);
+await writeFile(out + "/urbivis-logo-inversa.svg", reverseLogo);
+await copyFile("public/urbivis-logo.svg", out + "/urbivis-logo.svg");
+
 await writeFile(out + "/manifest.json", JSON.stringify(assets));
 await writeFile(
   out + "/robots.txt",

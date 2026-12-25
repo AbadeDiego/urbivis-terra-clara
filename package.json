@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "start": "node server.mjs",
     "dev": "node --import tsx scripts/prepare.ts && vite",
     "build": "npm run typecheck && node --import tsx scripts/prepare.ts && vite build",
     "typecheck": "tsc --noEmit",

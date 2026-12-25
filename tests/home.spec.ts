@@ -162,3 +162,35 @@ test("Menu móvel por teclado", async ({ page }) => {
   await expect(menu).toBeFocused();
   await expect(page.locator("nav")).toBeHidden();
 });
+
+test("Servidor de produção, cache e ícones", async ({ request, page }) => {
+  const health = await request.get("/healthz");
+  expect(health.status()).toBe(200);
+  expect(await health.text()).toBe("ok\n");
+  const missing = await request.get("/pagina-ausente");
+  expect(missing.status()).toBe(404);
+  expect(await missing.text()).toContain("Página não encontrada");
+  for (const path of ["/server.mjs", "/package.json", "/assets/ausente.js"]) {
+    expect((await request.get(path)).status()).toBe(404);
+  }
+  for (const path of [
+    "/favicon.ico",
+    "/urbivis-mapa.svg",
+    "/urbivis-mapa-touch.png",
+    "/urbivis-logo.svg",
+    "/urbivis-logo-inversa.svg",
+    "/robots.txt",
+    "/sitemap.xml",
+  ]) {
+    expect((await request.head(path)).status()).toBe(200);
+  }
+  for (const encoding of ["br", "gzip"]) {
+    const res = await request.get("/", { headers: { "Accept-Encoding": encoding } });
+    expect(res.headers()["content-encoding"]).toBe(encoding);
+    expect(await res.text()).toContain("Urbivis");
+  }
+  await page.goto("/");
+  const stylesheet = await page.locator('link[rel="stylesheet"]').getAttribute("href");
+  expect((await request.head(stylesheet!)).headers()["cache-control"]).toContain("immutable");
+  await expect(page.locator(".logo svg")).toHaveCount(2);
+});

@@ -1,3 +1,4 @@
+import { reverseLogo } from "./brand";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
   ArrowUpRight,
@@ -123,11 +124,10 @@ const faq = [
 function Logo() {
   return (
     <a href="#inicio" className="logo" aria-label="Urbivis, início">
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <path fill="#67D5B1" d="M12 16h19v43l19 12 19-12V16h19v53L50 94 12 69Z" />
-        <path fill="#67D5B1" d="M42 6h16v44l-8 5-8-5Z" />
-      </svg>
-      Urbivis
+      <span
+        aria-hidden="true"
+        dangerouslySetInnerHTML={{ __html: reverseLogo.replace(/ id="[^"]+"/g, "") }}
+      />
     </a>
   );
 }

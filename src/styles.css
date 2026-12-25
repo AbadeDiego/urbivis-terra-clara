@@ -215,7 +215,8 @@ header:is(.scrolled, .open) {
   letter-spacing: -0.065em;
 }
 .logo svg {
-  width: 32px;
+  width: 139px;
+  height: auto;
 }
 nav {
   display: flex;
@@ -1117,7 +1118,7 @@ footer .logo {
     gap: 7px;
   }
   .logo svg {
-    width: 25px;
+    width: min(30vw, 110px);
   }
   .pill {
     font-size: 0.96rem;
