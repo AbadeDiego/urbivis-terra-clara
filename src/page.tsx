@@ -33,11 +33,11 @@ const slides = [
     alt: "Vista aérea de uma cidade brasileira ao entardecer, com um conjunto de casas em destaque",
     first: "Sua cidade,",
     accent: "lote a lote.",
-    copy: "O Urbivis usa imagens de satélite para criar ou atualizar o cadastro imobiliário da sua prefeitura.",
+    copy: "O Urbivis ajuda sua prefeitura a mapear os lotes e manter o cadastro imobiliário em dia.",
   },
   {
     img: "bairro-aereo",
-    alt: "Casas com telhados de cerâmica ao longo de uma rua arborizada",
+    alt: "Casas com telhados de cerâmica ao longo de uma rua residencial",
     first: "A cidade muda.",
     accent: "E o cadastro?",
     copy: "Compare os registros da prefeitura com imagens recentes e descubra quais imóveis precisam de revisão.",
@@ -63,7 +63,7 @@ const cases = [
     name: "Nova construção",
     img: "construcao",
     alt: "Casa pequena em terreno murado",
-    base: "M145 45L339 46L363 229L99 232Z",
+    base: "M141 40L340 38L366 230L101 231Z",
     mark: "M231 63L323 61L331 147L221 150Z",
     note: "O terreno consta como vazio. A imagem mostra uma construção que merece vistoria.",
   },
@@ -79,8 +79,8 @@ const cases = [
     name: "Demolição",
     img: "demolicao",
     alt: "Vestígios de fundação em um terreno entre duas casas",
-    base: "M150 33L319 36L353 246L129 246Z",
-    mark: "M185 88L297 87L316 212L185 202Z",
+    base: "M145 20L327 19L352 245L134 245Z",
+    mark: "M186 88L292 87L314 213L181 205Z",
     note: "O cadastro indica uma casa. Os vestígios da fundação sugerem que ela foi demolida.",
   },
 ];
@@ -89,7 +89,7 @@ const steps = [
     "Ponto de partida",
     "A prefeitura envia o cadastro disponível ou indica a área que precisa mapear.",
   ],
-  ["Mapeamento", "Comparamos os registros com imagens de satélite ou desenhamos os lotes do zero."],
+  ["Mapeamento", "Conferimos os registros de cada imóvel ou desenhamos os lotes do zero."],
   ["Pontos de revisão", "A equipe recebe um mapa com os imóveis que precisam de conferência."],
   ["Validação municipal", "A prefeitura verifica cada caso e decide o que atualizar no sistema."],
 ];
@@ -101,7 +101,7 @@ const benefits = [
 const faq = [
   [
     "Funciona sem um mapa cadastral?",
-    "Sim. O Urbivis delimita os lotes em imagens de satélite para construir a primeira base digital do município.",
+    "Sim. O Urbivis identifica os limites de cada lote e cria a primeira base digital do município.",
   ],
   [
     "É preciso trocar o sistema da prefeitura?",
@@ -123,15 +123,9 @@ const faq = [
 function Logo() {
   return (
     <a href="#inicio" className="logo" aria-label="Urbivis, início">
-      <svg viewBox="0 0 40 42" aria-hidden="true">
-        <path
-          d="M5 6v20a15 12 0 0 0 30 0V17"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="7.5"
-          strokeLinecap="round"
-        />
-        <circle cx="35" cy="5.5" r="4.1" fill="var(--mint)" />
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path fill="#67D5B1" d="M12 16h19v43l19 12 19-12V16h19v53L50 94 12 69Z" />
+        <path fill="#67D5B1" d="M42 6h16v44l-8 5-8-5Z" />
       </svg>
       Urbivis
     </a>
@@ -194,8 +188,8 @@ function Header() {
 function Blocks() {
   return (
     <svg className="blocks" aria-hidden="true" viewBox="0 0 480 320">
-      <path d="M6 27L474 25V294L5 291ZM6 158L474 156M77 27V292M143 26V292M213 26L216 293M279 26L281 293M345 25L347 294M407 25L409 294" />
-      <path className="selected" d="M279 26H345L346 157H280Z" />
+      <path d="M5 28L475 25V294L5 293ZM5 157L475 156M77 27L79 293M143 27L144 293M215 27L217 294M280 26L282 294M347 26L348 294M408 25V294" />
+      <path className="selected" d="M280 26H347L348 156H281Z" />
     </svg>
   );
 }

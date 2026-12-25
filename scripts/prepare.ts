@@ -43,15 +43,16 @@ for (const key of ["cidade", "bairro-aereo", "quadras-cadastro"]) {
   await photo(key, source(key), key === "cidade" ? 1923 : key === "bairro-aereo" ? 1536 : 1200, 42);
 }
 for (const id of ["ampliacao", "construcao", "piscina", "demolicao"])
-  await photo(id, source("lote-" + id), 960, 47);
+  await photo(id, source("lote-" + id), 768, 47);
 await source("cidade")
   .resize(1200, 630)
   .jpeg({ quality: 85, mozjpeg: true })
   .toFile(out + "/urbivis.jpg");
-await sharp("public/simbolo.svg")
+await sharp("public/simbolo.svg", { density: 216 })
   .resize(180)
   .png()
-  .toFile(out + "/apple-touch-icon.png");
+  .toFile(out + "/urbivis-touch.png");
+await copyFile("public/simbolo.svg", out + "/urbivis.svg");
 await writeFile(out + "/manifest.json", JSON.stringify(assets));
 await writeFile(
   out + "/robots.txt",
@@ -63,5 +64,4 @@ await writeFile(
     origin +
     "</loc></url></urlset>",
 );
-for (const key of ["favicon.ico", "simbolo.svg", "404.html"])
-  await copyFile("public/" + key, out + "/" + key);
+for (const key of ["favicon.ico", "404.html"]) await copyFile("public/" + key, out + "/" + key);

@@ -1,6 +1,6 @@
 # Urbivis
 
-Site institucional de inteligência territorial para prefeituras. A página apresenta a criação e a atualização do cadastro imobiliário por imagens de satélite. O contato é feito pelo WhatsApp. O site não armazena dados de visitantes em um servidor de aplicação.
+Site institucional de inteligência territorial para prefeituras. A página apresenta a criação e a atualização do cadastro imobiliário. O contato é feito pelo WhatsApp. O site não armazena dados de visitantes em um servidor de aplicação.
 
 ## Desenvolvimento
 
@@ -26,7 +26,7 @@ Os links de contato exigem conexão. O HTML independente inclui as imagens de to
 - `scripts/prepare.ts` gera os arquivos em AVIF e WebP, os ícones derivados, a imagem social, o sitemap e as instruções para robôs.
 - `tests/home.spec.ts` cobre navegação, teclado, gestos, comparação, links de contato, tamanhos de tela e verificações com axe-core. Use `TEST_URL` para testar um servidor em execução e `CHROME_PATH` para indicar um Chromium local.
 
-O símbolo vetorial segue o ícone original preservado em `public/favicon.ico`. A vista panorâmica da abertura foi gerada para a composição. As demais imagens vêm do projeto. Os desenhos sobre as fotos são ilustrações educativas. Não representam medições, vistorias ou resultados de uma prefeitura.
+O favicon e a assinatura do site usam o símbolo vetorial da apresentação institucional do Urbivis. As imagens foram adaptadas com IA para facilitar a leitura dos lotes. Os desenhos sobre as fotos são ilustrações educativas. Não representam medições, vistorias ou resultados de uma prefeitura.
 
 ## Publicação no Coolify
 
