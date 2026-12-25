@@ -1,22 +1,26 @@
-// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
-// or the app will break with duplicate plugins:
-//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
-//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
-//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
-// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-
-// Outside the Lovable sandbox (e.g. Docker/Coolify builds) we target a plain
-// Node server. Set NITRO_PRESET to override (defaults to node-server).
-const nodePreset = process.env["NITRO_PRESET"] || "node-server";
-
+import { defineConfig } from "vite";
+import { readFileSync } from "node:fs";
+import { render } from "./src/page";
 export default defineConfig({
-  nitro: {
-    preset: nodePreset,
-  },
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
-  },
+  publicDir: ".generated",
+  appType: "mpa",
+  plugins: [
+    {
+      name: "urbivis-static",
+      transformIndexHtml(html) {
+        const assets = JSON.parse(readFileSync(".generated/manifest.json", "utf8"));
+        const { head, body } = render();
+        return html
+          .replace("<!--seo-->", () => head)
+          .replace("<!--urbivis-->", () => body)
+          .replace(/@photo\/([\w-]+\.(avif|webp))/g, (_, key) => {
+            if (!assets[key]) throw Error("Imagem ausente " + key);
+            return assets[key];
+          });
+      },
+      handleHotUpdate({ file, server }) {
+        if (file.endsWith(".tsx")) server.ws.send({ type: "full-reload" });
+      },
+    },
+  ],
 });

@@ -1,31 +1,13 @@
-# syntax=docker/dockerfile:1
-
-# ---------- Build stage ----------
-FROM oven/bun:1 AS build
+FROM node:24-alpine AS build
 WORKDIR /app
-
-ENV NODE_ENV=production
-ENV NITRO_PRESET=node-server
-
-# Install dependencies (dev deps are required to build)
-COPY package.json bun.lock* bunfig.toml* ./
-RUN bun install --frozen-lockfile || bun install
-
-# Copy source and build
+COPY package.json package-lock.json ./
+RUN npm ci --include=dev --no-audit --no-fund
 COPY . .
-RUN bun run build
+ARG SITE_URL=https://urbivis.com.br/
+RUN SITE_URL="$SITE_URL" npm run build
 
-# ---------- Runtime stage ----------
-FROM node:22-alpine AS runtime
-WORKDIR /app
-
-ENV NODE_ENV=production
-ENV HOST=0.0.0.0
-ENV PORT=3000
-
-# Nitro node-server output is self-contained (server + client assets)
-COPY --from=build /app/.output ./.output
-
-EXPOSE 3000
-
-CMD ["node", ".output/server/index.mjs"]
+FROM nginx:1.28-alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist/ /usr/share/nginx/html/
+EXPOSE 80
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 CMD wget -q -O - http://127.0.0.1/healthz || exit 1
